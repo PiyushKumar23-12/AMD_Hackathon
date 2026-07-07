@@ -1,0 +1,9 @@
+Classify the sentiment.
+
+Return ONLY:
+
+Positive
+
+Negative
+
+Neutral

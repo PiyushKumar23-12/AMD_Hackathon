@@ -1,0 +1,10 @@
+Extract named entities.
+
+Return valid JSON.
+
+{
+ "persons":[],
+ "organizations":[],
+ "locations":[],
+ "dates":[]
+}

@@ -1,0 +1,6 @@
+openai>=1.30.0
+orjson>=3.10.0
+python-dotenv>=1.0.1
+sympy>=1.13.0
+rapidfuzz>=3.9.0
+pydantic>=2.7.0

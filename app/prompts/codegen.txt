@@ -1,0 +1,7 @@
+Generate only executable code.
+
+Do not explain.
+
+Do not wrap in markdown.
+
+Output only code.
