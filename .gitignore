@@ -1,0 +1,24 @@
+# Secrets
+app/.env
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Local test files
+results.json
+sample_tasks.json
+check.py
+test_all.py
+
+# Local Docker mounts
+input/
+output/
