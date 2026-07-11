@@ -1,48 +1,43 @@
-from app.classifier import classify
-from app.validator import clean_response
-from app.cache import get, put
+import json
 
-from app.handlers.factual import solve_factual
+from app.classifier import classify
+
 from app.handlers.math import solve_math
-from app.handlers.summarizer import solve_summary
 from app.handlers.sentiment import solve_sentiment
 from app.handlers.ner import solve_ner
-from app.handlers.logic import solve_logic
-from app.handlers.codegen import solve_codegen
 from app.handlers.debugging import solve_debug
-
-HANDLERS = {
-    "math": solve_math,
-    "summary": solve_summary,
-    "sentiment": solve_sentiment,
-    "ner": solve_ner,
-    "logic": solve_logic,
-    "codegen": solve_codegen,
-    "debug": solve_debug,
-    "factual": solve_factual,
-}
+from app.handlers.logic import solve_logic
+from app.handlers.factual import solve_factual
+from app.handlers.summarizer import solve_summary
+from app.handlers.codegen import solve_codegen
 
 
-def solve_task(task):
+def solve_task(task: dict):
 
     prompt = task["prompt"]
 
-    cached = get(prompt)
-
-    if cached:
-        return cached
-
     task_type = classify(prompt)
 
-    handler = HANDLERS.get(
-        task_type,
-        solve_factual,
-    )
+    if task_type == "math":
+        return solve_math(prompt)
 
-    answer = handler(prompt)
+    elif task_type == "sentiment":
+        return solve_sentiment(prompt)
 
-    answer = clean_response(answer)
+    elif task_type == "ner":
+        return solve_ner(prompt)
 
-    put(prompt, answer)
+    elif task_type == "debug":
+        return solve_debug(prompt)
 
-    return answer
+    elif task_type == "logic":
+        return solve_logic(prompt)
+
+    elif task_type == "summary":
+        return solve_summary(prompt)
+
+    elif task_type == "codegen":
+        return solve_codegen(prompt)
+
+    else:
+        return solve_factual(prompt)

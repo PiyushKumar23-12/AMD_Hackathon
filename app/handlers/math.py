@@ -1,19 +1,34 @@
-from app.local.arithmetic import can_solve, solve
+import re
+from app.local.math_engine.engine import solve
+
 from app.client import ask_llm
 from app.prompt_loader import load_prompt
 from app.model_selector import choose_model
 
 
-def solve_math(prompt: str):
-    if can_solve(prompt):
-        try:
-            return solve(prompt)
-        except Exception:
-            pass
+def solve_math(prompt):
+
+    expr = prompt
+
+    expr = re.sub(
+        r"^(calculate|compute|evaluate|solve)\s*",
+        "",
+        expr,
+        flags=re.I,
+    )
+
+    expr = expr.rstrip(".?")
+
+    ans = solve(expr)
+
+    if ans is not None:
+        return ans
 
     return ask_llm(
-        system_prompt=load_prompt("math"),
-        user_prompt=prompt,
-        model=choose_model("math"),
-        max_tokens=64,
+        load_prompt("math"),
+        expr,
+        choose_model("math"),
+        100,
     )
+
+

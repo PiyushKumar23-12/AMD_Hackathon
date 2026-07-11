@@ -1,5 +1,5 @@
 Summarize the text.
 
-Return ONLY the summary.
+Maximum 30 words.
 
-Maximum 80 words.
+Return ONLY the summary.

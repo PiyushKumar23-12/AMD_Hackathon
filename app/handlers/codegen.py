@@ -5,9 +5,16 @@ from app.model_selector import choose_model
 
 def solve_codegen(prompt):
 
-    return ask_llm(
+    answer=ask_llm(
         load_prompt("codegen"),
         prompt,
         choose_model("codegen"),
-        512,
+        400,
     )
+    answer = (
+        answer.replace("```python", "")
+            .replace("```java", "")
+            .replace("```", "")
+            .strip()
+    )
+    return answer

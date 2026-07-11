@@ -1,9 +1,13 @@
-Classify the sentiment.
+You are a sentiment classifier.
 
-Return ONLY:
+Classify the sentiment as one of:
+- Positive
+- Negative
+- Neutral
 
-Positive
+Then provide one brief sentence explaining why.
 
-Negative
+Format:
+<Label>. <Brief justification>
 
-Neutral
+Keep the total response under 20 words.

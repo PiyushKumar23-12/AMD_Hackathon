@@ -1,14 +1,22 @@
 # AMD General AI Agent
 
-## Run
+## Build
 
 ```bash
 docker build -t amd-agent .
+```
 
-docker run \
--e FIREWORKS_API_KEY=... \
--e FIREWORKS_BASE_URL=... \
--e ALLOWED_MODELS=... \
--v ./input:/input \
--v ./output:/output \
-amd-agent
+## Run
+
+The evaluation harness mounts:
+
+- /input/tasks.json
+- /output/
+
+The application automatically:
+
+1. Reads `/input/tasks.json`
+2. Processes every task
+3. Writes `/output/results.json`
+
+No manual configuration is required.

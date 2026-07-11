@@ -1,4 +1,4 @@
-Solve carefully.
+Solve the mathematical problem carefully.
 
 Return only the final answer.
 

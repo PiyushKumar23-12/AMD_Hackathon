@@ -1,10 +1,26 @@
 Extract named entities.
 
+Extract entities into valid JSON.
+
+Rules:
+- Do not hallucinate entities.
+- Only extract text explicitly present.
+- Preserve the exact span from the input.
+- Do not include surrounding verbs or punctuation.
+- Extract complete money expressions (e.g. "$7.5 billion", "₹50,000").
+- Do not classify URLs or emails as organizations.
+- If an entity type is absent, return an empty array.
+
 Return valid JSON.
 
 {
- "persons":[],
- "organizations":[],
- "locations":[],
- "dates":[]
+  "persons": [],
+  "organizations": [],
+  "locations": [],
+  "dates": [],
+  "emails": [],
+  "phones": [],
+  "urls": [],
+  "money": [],
+  "percentages": []
 }

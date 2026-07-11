@@ -8,5 +8,6 @@ def solve_summary(prompt: str):
         system_prompt=load_prompt("summary"),
         user_prompt=prompt,
         model=choose_model("summary"),
-        max_tokens=128,
+        max_tokens=100,
     )
+

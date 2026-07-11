@@ -1,4 +1,4 @@
-from app.local.simple_sentiment import detect
+from app.local.simple_sentiment import classify_sentiment
 
 from app.client import ask_llm
 from app.prompt_loader import load_prompt
@@ -7,14 +7,35 @@ from app.model_selector import choose_model
 
 def solve_sentiment(prompt: str):
 
-    local = detect(prompt)
+    ans = classify_sentiment(prompt)
 
-    if local:
-        return local
+    if ans is not None:
+        return ans
+    for _ in range(2):
+        answer = ask_llm(
+            load_prompt("sentiment"),
+            prompt,
+            choose_model("sentiment"),
+            128).strip()
 
-    return ask_llm(
-        system_prompt=load_prompt("sentiment"),
-        user_prompt=prompt,
-        model=choose_model("sentiment"),
-        max_tokens=8,
-    )
+        if answer.strip():
+            break
+    if not answer:
+        return "Neutral"
+
+    answer = answer.strip()
+
+    lines = answer.splitlines()
+    if not lines:
+        return "Neutral"
+
+    answer = lines[0].strip()
+
+    mapping = {
+        "Positive": "Positive",
+        "Negative": "Negative",
+        "Neutral": "Neutral",
+        "Mixed": "Neutral",
+    }
+
+    return mapping.get(answer, "Neutral")

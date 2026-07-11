@@ -1,7 +1,4 @@
-You are an expert AI assistant.
-
-Answer accurately.
-
-Return only the answer.
-
-Do not explain unless asked.
+Answer the question with only the final factual answer.
+Do not explain.
+Return only the direct answer.
+Return complete names (first and last name where applicable).

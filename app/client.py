@@ -17,8 +17,9 @@ def ask_llm(
     model: str | None = None,
     max_tokens: int = 256,
 ):
-
     if model is None:
+        if not ALLOWED_MODELS:
+            raise RuntimeError("No models provided by the evaluation harness.")
         model = ALLOWED_MODELS[0]
 
     response = client.chat.completions.create(
@@ -26,14 +27,8 @@ def ask_llm(
         temperature=0,
         max_tokens=max_tokens,
         messages=[
-            {
-                "role": "system",
-                "content": system_prompt,
-            },
-            {
-                "role": "user",
-                "content": user_prompt,
-            },
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt},
         ],
     )
 

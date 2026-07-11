@@ -1,7 +1,36 @@
-__pycache__/
-*.pyc
-*.log
+# Git
 .git
-.vscode
+.gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.venv/
+
+# Environment files
 .env
-tests
+app/.env
+
+# IDE
+.vscode/
+.idea/
+
+# Tests
+tests/
+.pytest_cache/
+.mypy_cache/
+
+# Local data
+input/
+output/
+sample_tasks.json
+results.json
+
+# Misc
+*.log
+.ipynb_checkpoints/
